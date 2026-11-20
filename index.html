@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOCKS™ — Przyszłość technologii, strategii i własnych urządzeń</title>
+  <meta name="description" content="Oficjalny hub ekosystemu Blocks™ — pobieraj nasze flagowe gry, testuj wersje rozwojowe i śledź powstawanie systemu Blocks OS oraz prototypów smartfonów." />
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B14',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 7s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 24px 56px -14px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .liquid-glass-subtle {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0.28) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 18px 40px -14px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .liquid-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 12px 28px -6px rgba(56, 189, 248, 0.22);
+    }
+
+    .liquid-btn-primary {
+      background: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 12px 30px -6px rgba(56, 189, 248, 0.45);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), 0 18px 36px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    /* Subtle Tech Grid Overlay */
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 relative">
+
+  <!-- Ambient Liquid Orbs Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute inset-0 bg-tech-grid"></div>
+    <div class="absolute -top-40 left-1/4 w-[620px] h-[620px] rounded-full bg-sky-500/15 blur-[140px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[540px] h-[540px] rounded-full bg-indigo-600/15 blur-[140px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[140px]"></div>
+  </div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto liquid-glass backdrop-blur-2xl rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Minimalist Geometric Typographic Logo BLOCKS™ -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shadow-inner group-hover:border-sky-400/50 transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="white" fill-opacity="0.95" />
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#38BDF8" />
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="white" fill-opacity="0.45" />
+            <rect x="13" y="13" width="8" height="8" rx="2" stroke="white" stroke-opacity="0.75" stroke-width="1.5" />
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-[0.18em] text-base sm:text-lg text-white flex items-start">
+          BLOCKS<span class="text-[10px] font-mono tracking-normal text-sky-400 ml-0.5 mt-0.5">™</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <a href="#games" data-i18n="nav_games" class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Gry i Aplikacje</a>
+        <a href="#ecosystem" data-i18n="nav_os" class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Blocks OS &amp; Telefony</a>
+        <a href="#changelog" data-i18n="nav_changelog" class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Dziennik Zmian</a>
+      </div>
+
+      <!-- Right Controls: PL / EN Switcher + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center p-1 rounded-xl bg-black/45 border border-white/10 font-mono text-xs" role="group" aria-label="Przełącznik języka">
+          <button id="btn-pl" onclick="setLanguage('pl')" class="px-2.5 py-1 rounded-lg font-semibold transition-all bg-white/15 text-white shadow-sm">PL</button>
+          <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-white">EN</button>
+        </div>
+
+        <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass backdrop-blur-2xl rounded-2xl p-3 space-y-1 text-sm font-medium text-slate-200">
+      <a href="#games" onclick="toggleMobileMenu()" data-i18n="nav_games" class="block px-4 py-2.5 rounded-xl hover:bg-white/10">Gry i Aplikacje</a>
+      <a href="#ecosystem" onclick="toggleMobileMenu()" data-i18n="nav_os" class="block px-4 py-2.5 rounded-xl hover:bg-white/10">Blocks OS &amp; Telefony</a>
+      <a href="#changelog" onclick="toggleMobileMenu()" data-i18n="nav_changelog" class="block px-4 py-2.5 rounded-xl hover:bg-white/10">Dziennik Zmian</a>
+    </div>
+  </header>
+
+  <main class="pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-32">
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-8 sm:pt-14 pb-6 text-center max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-subtle backdrop-blur-2xl mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+        </span>
+        <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-sky-300" data-i18n="hero_badge">
+          BLOCKS™ ECOSYSTEM HUB • 2026
+        </span>
+      </div>
+
+      <h1 data-i18n="hero_title" class="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.08] bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">
+        Przyszłość technologii, strategii i własnych urządzeń.
+      </h1>
+
+      <p data-i18n="hero_subtitle" class="mt-7 text-base sm:text-xl text-slate-300/90 leading-relaxed max-w-2xl mx-auto font-normal">
+        Oficjalny hub ekosystemu Blocks™ — pobieraj nasze flagowe gry, testuj wersje rozwojowe i śledź powstawanie systemu Blocks OS oraz prototypów smartfonów.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#games" class="w-full sm:w-auto liquid-btn-primary px-7 py-4 rounded-2xl font-semibold text-white text-base flex items-center justify-center gap-2.5">
+          <span data-i18n="hero_cta_games">🎮 Przeglądaj Gry</span>
+        </a>
+        <a href="#ecosystem" class="w-full sm:w-auto liquid-btn px-7 py-4 rounded-2xl font-semibold text-slate-100 text-base flex items-center justify-center gap-2.5">
+          <span data-i18n="hero_cta_os">📱 Poznaj Blocks OS</span>
+        </a>
+      </div>
+
+      <!-- Telemetry Glass Strip -->
+      <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="liquid-glass-subtle backdrop-blur-2xl rounded-2xl p-4 text-left">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="stat_flagship_lbl">Flagowy Projekt</div>
+          <div class="mt-1 font-bold text-white text-sm sm:text-base">Global Strategy</div>
+        </div>
+        <div class="liquid-glass-subtle backdrop-blur-2xl rounded-2xl p-4 text-left">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="stat_platforms_lbl">Platformy</div>
+          <div class="mt-1 font-bold text-white text-sm sm:text-base">Web • iOS • Android • PC</div>
+        </div>
+        <div class="liquid-glass-subtle backdrop-blur-2xl rounded-2xl p-4 text-left">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="stat_os_lbl">System Mobilny</div>
+          <div class="mt-1 font-bold text-sky-400 text-sm sm:text-base">Blocks OS (R&amp;D)</div>
+        </div>
+        <div class="liquid-glass-subtle backdrop-blur-2xl rounded-2xl p-4 text-left">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="stat_hw_lbl">Sprzęt</div>
+          <div class="mt-1 font-bold text-white text-sm sm:text-base">Blocks Phone</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAIN SECTION: OFFICIAL GAMES & SOFTWARE -->
+    <section id="games" class="scroll-mt-28 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400" data-i18n="games_kicker">01 // OPROGRAMOWANIE &amp; GRY</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="games_heading">
+            Oficjalne Gry i Oprogramowanie Blocks™
+          </h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md" data-i18n="games_sub">
+          Natywne kompilacje, wersje przeglądarkowe oraz archiwum wcześniejszych symulacji stworzonych w naszym studiu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- CARD 1: Global Strategy (Flagship, Active) -->
+        <article class="lg:col-span-7 liquid-glass backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <!-- Subtle Luminous Top Edge -->
+          <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/65 to-transparent"></div>
+          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-[80px] pointer-events-none"></div>
+
+          <div>
+            <!-- Status Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span class="font-mono text-[11px] font-semibold tracking-wider text-emerald-300 uppercase" data-i18n="gs_badge">
+                  AKTYWNIE ROZWIJANA • DOSTĘPNA NA WSZYSTKIE SYSTEMY
+                </span>
+              </div>
+
+              <span class="font-mono text-xs text-slate-400">RTS / GRAND STRATEGY</span>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="mt-6 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Global <span class="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">Strategy</span>
+            </h3>
+
+            <p class="mt-4 text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="gs_desc">
+              Najbardziej rozbudowana gra strategiczna czasu rzeczywistego z aktywną pauzą. Obejmuje cały świat (w tym 16 województw Polski ze stolicą w Warszawie), tryb Auto-Pilot, mówiącego Doradcę AI, dynamiczną pogodę oraz podbój Układu Słonecznego.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300" data-i18n="gs_tag1">16 Województw Polski</span>
+              <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300" data-i18n="gs_tag2">Mówiący Doradca AI</span>
+              <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300" data-i18n="gs_tag3">Tryb Auto-Pilot</span>
+              <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300" data-i18n="gs_tag4">Układ Słoneczny</span>
+            </div>
+          </div>
+
+          <!-- 4 Working Download & Launch Buttons -->
+          <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-3" data-i18n="gs_launch_label">
+              Uruchom lub Pobierz Kompilację:
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- 1. Web Browser -->
+              <a href="https://global-strategy-blocks.ai.studio" target="_blank" rel="noopener noreferrer"
+                 class="liquid-btn-primary px-4 py-3.5 rounded-2xl flex items-center justify-between text-white font-semibold text-sm group/btn">
+                <span class="flex items-center gap-2.5">
+                  <span class="text-lg">🌐</span>
+                  <span data-i18n="btn_web">Graj teraz w przeglądarce (Web)</span>
+                </span>
+                <svg class="w-4 h-4 opacity-80 group-hover/btn:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+
+              <!-- 2. iOS (iPhone / iPad) Modal Trigger -->
+              <button type="button" onclick="openIosModal()"
+                      class="liquid-btn w-full px-4 py-3.5 rounded-2xl flex items-center justify-between text-slate-100 font-semibold text-sm text-left">
+                <span class="flex items-center gap-2.5">
+                  <span class="text-lg">🍎</span>
+                  <span data-i18n="btn_ios">iOS (iPhone / iPad)</span>
+                </span>
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </button>
+
+              <!-- 3. Android (.apk) Google Drive -->
+              <div class="relative group/apk">
+                <a href="https://drive.google.com/drive/folders/1EREgg1n7CbCtT6wBG-Lio5G4DBBjGVlt?usp=sharing" target="_blank" rel="noopener noreferrer"
+                   onclick="showHint('android')"
+                   class="liquid-btn w-full px-4 py-3.5 rounded-2xl flex items-center justify-between text-slate-100 font-semibold text-sm">
+                  <span class="flex items-center gap-2.5">
+                    <span class="text-lg">🤖</span>
+                    <span data-i18n="btn_android">Pobierz na Android (.apk)</span>
+                  </span>
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+                <!-- Desktop Tooltip -->
+                <div class="hidden sm:group-hover/apk:block absolute left-0 right-0 bottom-full mb-2 z-20 p-3 rounded-xl bg-slate-900/95 border border-emerald-400/30 backdrop-blur-xl shadow-2xl text-xs text-slate-200 leading-relaxed">
+                  <span class="font-semibold text-emerald-300" data-i18n="apk_hint_title">Android:</span>
+                  <span data-i18n="apk_hint_desc"> Pobierz plik Global Strategy.apk i zainstaluj na telefonie.</span>
+                </div>
+              </div>
+
+              <!-- 4. Windows PC (.exe) Google Drive -->
+              <a href="https://drive.google.com/drive/folders/1Il5XauGHQyQpQZvDT-ZZv5INmDARFH5r?usp=sharing" target="_blank" rel="noopener noreferrer"
+                 onclick="showHint('windows')"
+                 class="liquid-btn w-full px-4 py-3.5 rounded-2xl flex items-center justify-between text-slate-100 font-semibold text-sm">
+                <span class="flex items-center gap-2.5">
+                  <span class="text-lg">💻</span>
+                  <span data-i18n="btn_windows">Pobierz na Windows PC (.exe)</span>
+                </span>
+                <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Inline Hint for Android -->
+            <div class="pt-2 flex items-center gap-2 text-xs font-mono text-emerald-300/90 px-1">
+              <span>💡</span>
+              <span data-i18n="apk_inline_note">Android: Pobierz plik Global Strategy.apk i zainstaluj na telefonie.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: Geo-Earth / Geo-Galaxy (Archived) -->
+        <article class="lg:col-span-5 liquid-glass-subtle backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/45 to-transparent"></div>
+
+          <div>
+            <!-- Gray-Amber Status Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/25">
+              <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+              <span class="font-mono text-[11px] font-semibold tracking-wider text-amber-200/90 uppercase" data-i18n="geo_badge">
+                WERSJA ARCHIWALNA • ZAKOŃCZONA
+              </span>
+            </div>
+
+            <h3 class="mt-6 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-100">
+              Geo-Earth / Geo-Galaxy
+            </h3>
+
+            <!-- Notice Box -->
+            <div class="mt-5 p-4 rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+              <span data-i18n="geo_notice">
+                ℹ️ Uwaga: Ta produkcja została zakończona i nie będzie już dalej aktualizowana. Wszystkie nowe aktualizacje, funkcje i wsparcie techniczne trafiają teraz do naszego głównego projektu — Global Strategy!
+              </span>
+            </div>
+
+            <p class="mt-5 text-slate-400 leading-relaxed text-sm sm:text-base" data-i18n="geo_desc">
+              Interaktywny symulator kosmosu, Galaktyki Drogi Mlecznej, planet Układu Słonecznego i historii Ziemi od Wielkiego Wybuchu aż po 2026 rok.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span data-i18n="geo_footer_left">STATUS: ARCHIWUM DZIEDZICTWA</span>
+            <span>2024 — 2026</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. SECTION: BLOCKS OS & DEVICE PROTOTYPES -->
+    <section id="ecosystem" class="scroll-mt-28 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400" data-i18n="eco_kicker">02 // PRZYSZŁOŚĆ EKOSYSTEMU</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="eco_heading">
+            Blocks OS &amp; Prototypy Urządzeń
+          </h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md" data-i18n="eco_sub">
+          Tworzymy własną warstwę oprogramowania oraz sprzęt zaprojektowany od podstaw z myślą o płynności Liquid Glass.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Blocks OS Card -->
+        <div class="liquid-glass backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-500/15 blur-[90px] pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300 uppercase tracking-wider" data-i18n="os_badge">
+                W FAZIE PROJEKTOWANIA
+              </span>
+              <span class="font-mono text-xs text-slate-400">BLOCKS OS 1.0</span>
+            </div>
+
+            <h3 class="mt-5 text-2xl sm:text-3xl font-bold text-white" data-i18n="os_title">
+              Nakładka Systemowa Blocks OS
+            </h3>
+
+            <p class="mt-3 text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="os_desc">
+              Modularny, ultraszybki interfejs na smartfony z wbudowanym Kontem Blocks™ (Blocks ID), pakietem autorskich aplikacji (Kalkulator, Zegar, Centrum Sterowania) i pełną kompatybilnością z usługami Google Play.
+            </p>
+          </div>
+
+          <!-- Liquid Glass OS Interface Preview -->
+          <div class="mt-8 p-5 rounded-2xl bg-black/40 border border-white/10 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-xs text-white shadow-lg">
+                  ID
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-white">Konto Blocks™ (Blocks ID)</div>
+                  <div class="font-mono text-[10px] text-emerald-400" data-i18n="os_sync">● Synchronizacja Chmury Aktywna</div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300">Google Play Ready</span>
+            </div>
+
+            <!-- Proprietary Apps Grid -->
+            <div class="grid grid-cols-3 gap-2.5 pt-2">
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center hover:border-sky-400/40 transition-colors">
+                <div class="text-lg mb-1">🧮</div>
+                <div class="text-[11px] font-medium text-slate-200" data-i18n="app_calc">Kalkulator</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center hover:border-sky-400/40 transition-colors">
+                <div class="text-lg mb-1">⏱️</div>
+                <div class="text-[11px] font-medium text-slate-200" data-i18n="app_clock">Zegar</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center hover:border-sky-400/40 transition-colors">
+                <div class="text-lg mb-1">🎛️</div>
+                <div class="text-[11px] font-medium text-slate-200" data-i18n="app_cc">Centrum Sterowania</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blocks Phone Prototypes Card -->
+        <div class="liquid-glass backdrop-blur-2xl rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-[90px] pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 font-mono text-[11px] text-indigo-300 uppercase tracking-wider" data-i18n="hw_badge">
+                HARDWARE R&amp;D • PROTOTYPY
+              </span>
+              <span class="font-mono text-xs text-slate-400">SERIES 01</span>
+            </div>
+
+            <h3 class="mt-5 text-2xl sm:text-3xl font-bold text-white" data-i18n="hw_title">
+              Prototypy Smartfonów Blocks Phone
+            </h3>
+
+            <p class="mt-3 text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="hw_desc">
+              Prace koncepcyjne i testowe nad własnymi urządzeniami sprzętowymi. Połączenie precyzyjnie frezowanej obudowy, transparentnych elementów tylnego panelu oraz idealnej integracji z systemem Blocks OS.
+            </p>
+          </div>
+
+          <!-- Hardware Blueprint Card -->
+          <div class="mt-8 p-5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-6">
+            <div class="space-y-2.5 flex-1">
+              <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider" data-i18n="hw_specs_title">Założenia Koncepcyjne</div>
+              <ul class="space-y-1.5 text-xs text-slate-200 font-mono">
+                <li class="flex items-center gap-2"><span class="text-sky-400">▸</span> <span data-i18n="hw_spec1">Transparent Glass Backplate</span></li>
+                <li class="flex items-center gap-2"><span class="text-sky-400">▸</span> <span data-i18n="hw_spec2">120Hz LTPO Edge-to-Edge OLED</span></li>
+                <li class="flex items-center gap-2"><span class="text-sky-400">▸</span> <span data-i18n="hw_spec3">Natywna optymalizacja Blocks OS</span></li>
+              </ul>
+            </div>
+
+            <!-- Stylised Hardware Silhouette -->
+            <div class="w-20 h-36 rounded-2xl border-2 border-white/25 bg-gradient-to-b from-white/10 to-transparent p-2 flex flex-col justify-between shrink-0 shadow-2xl animate-float">
+              <div class="flex justify-between items-center">
+                <div class="w-6 h-6 rounded-lg border border-white/25 bg-black/60 flex items-center justify-center">
+                  <div class="w-2.5 h-2.5 rounded-full bg-sky-400/75"></div>
+                </div>
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+              </div>
+              <div class="h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
+                <span class="font-mono text-[7px] tracking-widest text-white/60">BLOCKS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. CHANGELOG SECTION -->
+    <section id="changelog" class="scroll-mt-28 space-y-8">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400" data-i18n="cl_kicker">03 // AKTUALNOŚCI</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="cl_heading">
+          📋 Dziennik Aktualizacji
+        </h2>
+      </div>
+
+      <div class="liquid-glass backdrop-blur-2xl rounded-3xl p-6 sm:p-8 divide-y divide-white/10">
+
+        <!-- Entry 1 -->
+        <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 font-mono text-[11px] text-emerald-300">RELEASE</span>
+              <span class="font-mono text-xs text-slate-400">Global Strategy</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="cl_1_title">
+              Wydanie kompilacji Android .apk oraz Windows .exe dla Global Strategy
+            </h3>
+            <p class="text-sm text-slate-400" data-i18n="cl_1_desc">
+              Udostępniono oficjalne paczki instalacyjne na urządzenia mobilne Android oraz komputery PC z systemem Windows, wraz z instrukcją instalacji na iOS.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-slate-500 shrink-0">2026</span>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">UPDATE</span>
+              <span class="font-mono text-xs text-slate-400">Global Strategy • Gameplay</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="cl_2_title">
+              Dodanie 16 województw Polski i trybu Auto-Pilot
+            </h3>
+            <p class="text-sm text-slate-400" data-i18n="cl_2_desc">
+              Rozszerzono mapę strategiczną o szczegółowy podział administracyjny Polski ze stolicą w Warszawie, zintegrowano mówiącego Doradcę AI oraz podbój Układu Słonecznego.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-slate-500 shrink-0">2026</span>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 font-mono text-[11px] text-amber-300">ARCHIVE</span>
+              <span class="font-mono text-xs text-slate-400">Geo-Earth / Geo-Galaxy</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="cl_3_title">
+              Zamknięcie rozwoju Geo-Galaxy i przeniesienie zespołu do Global Strategy
+            </h3>
+            <p class="text-sm text-slate-400" data-i18n="cl_3_desc">
+              Projekt Geo-Earth / Geo-Galaxy otrzymał status wersji archiwalnej. Cała moc produkcyjna została skupiona na flagowym Global Strategy oraz badaniach nad Blocks OS.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-slate-500 shrink-0">2026</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OFFICIAL FOOTER -->
+  <footer class="border-t border-white/10 bg-black/30 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="white" />
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#38BDF8" />
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="white" fill-opacity="0.4" />
+            <rect x="13" y="13" width="8" height="8" rx="2" stroke="white" stroke-opacity="0.7" stroke-width="1.5" />
+          </svg>
+        </div>
+        <span class="font-mono text-xs sm:text-sm text-slate-300 font-medium">
+          BLOCKS™ Ecosystem • Developed &amp; Founded by <span class="text-white font-semibold">Mateusz Bednorz</span>
+        </span>
+      </div>
+
+      <p class="font-mono text-xs text-slate-500">
+        Copyright © 2026 Blocks™. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- iOS INSTALLATION LIQUID GLASS MODAL -->
+  <div id="ios-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+    <div class="liquid-glass backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeIosModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors" aria-label="Zamknij">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[11px] text-slate-200 mb-4">
+        🍎 iOS (iPhone / iPad)
+      </div>
+
+      <h3 id="ios-modal-title" class="text-2xl font-extrabold text-white" data-i18n="ios_title">
+        Zainstaluj na iPhone / iPad w 3 krokach
+      </h3>
+      <p class="mt-2 text-sm text-slate-300" data-i18n="ios_sub">
+        Dodaj Global Strategy bezpośrednio do ekranu początkowego jako aplikację pełnoekranową.
+      </p>
+
+      <ol class="mt-6 space-y-3.5">
+        <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <span class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
+          <div class="text-sm text-slate-200 leading-relaxed">
+            <div data-i18n="ios_step1">Otwórz poniższy link w <strong>Safari</strong>:</div>
+            <a href="https://global-strategy-blocks.ai.studio" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block font-mono text-xs text-sky-400 underline break-all">
+              https://global-strategy-blocks.ai.studio
+            </a>
+          </div>
+        </li>
+        <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <span class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
+          <div class="text-sm text-slate-200 leading-relaxed" data-i18n="ios_step2">
+            Kliknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę) na dolnym pasku Safari.
+          </div>
+        </li>
+        <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <span class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
+          <div class="text-sm text-slate-200 leading-relaxed" data-i18n="ios_step3">
+            Wybierz <strong>„Dodaj do ekranu początkowego”</strong> i potwierdź przyciskiem Dodaj.
+          </div>
+        </li>
+      </ol>
+
+      <div class="mt-6 flex gap-3">
+        <a href="https://global-strategy-blocks.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="flex-1 liquid-btn-primary py-3.5 px-4 rounded-xl text-center text-sm font-semibold text-white flex items-center justify-center gap-2" data-i18n="ios_open_btn">
+          Otwórz wersję iOS
+        </a>
+        <button onclick="closeIosModal()" class="px-5 py-3.5 rounded-xl liquid-btn text-sm font-semibold text-slate-200" data-i18n="ios_close_btn">
+          Zamknij
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm liquid-glass backdrop-blur-2xl rounded-2xl p-4 border-sky-400/30 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-lg">⬇️</span>
+      <div class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="toast-text"></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVITY & PL / EN LOCALIZATION SCRIPT -->
+  <script>
+    const translations = {
+      pl: {
+        nav_games: "Gry i Aplikacje",
+        nav_os: "Blocks OS & Telefony",
+        nav_changelog: "Dziennik Zmian",
+        hero_badge: "BLOCKS™ ECOSYSTEM HUB • 2026",
+        hero_title: "Przyszłość technologii, strategii i własnych urządzeń.",
+        hero_subtitle: "Oficjalny hub ekosystemu Blocks™ — pobieraj nasze flagowe gry, testuj wersje rozwojowe i śledź powstawanie systemu Blocks OS oraz prototypów smartfonów.",
+        hero_cta_games: "🎮 Przeglądaj Gry",
+        hero_cta_os: "📱 Poznaj Blocks OS",
+        stat_flagship_lbl: "Flagowy Projekt",
+        stat_platforms_lbl: "Platformy",
+        stat_os_lbl: "System Mobilny",
+        stat_hw_lbl: "Sprzęt",
+        games_kicker: "01 // OPROGRAMOWANIE & GRY",
+        games_heading: "Oficjalne Gry i Oprogramowanie Blocks™",
+        games_sub: "Natywne kompilacje, wersje przeglądarkowe oraz archiwum wcześniejszych symulacji stworzonych w naszym studiu.",
+        gs_badge: "AKTYWNIE ROZWIJANA • DOSTĘPNA NA WSZYSTKIE SYSTEMY",
+        gs_desc: "Najbardziej rozbudowana gra strategiczna czasu rzeczywistego z aktywną pauzą. Obejmuje cały świat (w tym 16 województw Polski ze stolicą w Warszawie), tryb Auto-Pilot, mówiącego Doradcę AI, dynamiczną pogodę oraz podbój Układu Słonecznego.",
+        gs_tag1: "16 Województw Polski",
+        gs_tag2: "Mówiący Doradca AI",
+        gs_tag3: "Tryb Auto-Pilot",
+        gs_tag4: "Układ Słoneczny",
+        gs_launch_label: "Uruchom lub Pobierz Kompilację:",
+        btn_web: "Graj teraz w przeglądarce (Web)",
+        btn_ios: "iOS (iPhone / iPad)",
+        btn_android: "Pobierz na Android (.apk)",
+        btn_windows: "Pobierz na Windows PC (.exe)",
+        apk_hint_title: "Android:",
+        apk_hint_desc: " Pobierz plik Global Strategy.apk i zainstaluj na telefonie.",
+        apk_inline_note: "Android: Pobierz plik Global Strategy.apk i zainstaluj na telefonie.",
+        geo_badge: "WERSJA ARCHIWALNA • ZAKOŃCZONA",
+        geo_notice: "ℹ️ Uwaga: Ta produkcja została zakończona i nie będzie już dalej aktualizowana. Wszystkie nowe aktualizacje, funkcje i wsparcie techniczne trafiają teraz do naszego głównego projektu — Global Strategy!",
+        geo_desc: "Interaktywny symulator kosmosu, Galaktyki Drogi Mlecznej, planet Układu Słonecznego i historii Ziemi od Wielkiego Wybuchu aż po 2026 rok.",
+        geo_footer_left: "STATUS: ARCHIWUM DZIEDZICTWA",
+        eco_kicker: "02 // PRZYSZŁOŚĆ EKOSYSTEMU",
+        eco_heading: "Blocks OS & Prototypy Urządzeń",
+        eco_sub: "Tworzymy własną warstwę oprogramowania oraz sprzęt zaprojektowany od podstaw z myślą o płynności Liquid Glass.",
+        os_badge: "W FAZIE PROJEKTOWANIA",
+        os_title: "Nakładka Systemowa Blocks OS",
+        os_desc: "Modularny, ultraszybki interfejs na smartfony z wbudowanym Kontem Blocks™ (Blocks ID), pakietem autorskich aplikacji (Kalkulator, Zegar, Centrum Sterowania) i pełną kompatybilnością z usługami Google Play.",
+        os_sync: "● Synchronizacja Chmury Aktywna",
+        app_calc: "Kalkulator",
+        app_clock: "Zegar",
+        app_cc: "Centrum Sterowania",
+        hw_badge: "HARDWARE R&D • PROTOTYPY",
+        hw_title: "Prototypy Smartfonów Blocks Phone",
+        hw_desc: "Prace koncepcyjne i testowe nad własnymi urządzeniami sprzętowymi. Połączenie precyzyjnie frezowanej obudowy, transparentnych elementów tylnego panelu oraz idealnej integracji z systemem Blocks OS.",
+        hw_specs_title: "Założenia Koncepcyjne",
+        hw_spec1: "Transparent Glass Backplate",
+        hw_spec2: "120Hz LTPO Edge-to-Edge OLED",
+        hw_spec3: "Natywna optymalizacja Blocks OS",
+        cl_kicker: "03 // AKTUALNOŚCI",
+        cl_heading: "📋 Dziennik Aktualizacji",
+        cl_1_title: "Wydanie kompilacji Android .apk oraz Windows .exe dla Global Strategy",
+        cl_1_desc: "Udostępniono oficjalne paczki instalacyjne na urządzenia mobilne Android oraz komputery PC z systemem Windows, wraz z instrukcją instalacji na iOS.",
+        cl_2_title: "Dodanie 16 województw Polski i trybu Auto-Pilot",
+        cl_2_desc: "Rozszerzono mapę strategiczną o szczegółowy podział administracyjny Polski ze stolicą w Warszawie, zintegrowano mówiącego Doradcę AI oraz podbój Układu Słonecznego.",
+        cl_3_title: "Zamknięcie rozwoju Geo-Galaxy i przeniesienie zespołu do Global Strategy",
+        cl_3_desc: "Projekt Geo-Earth / Geo-Galaxy otrzymał status wersji archiwalnej. Cała moc produkcyjna została skupiona na flagowym Global Strategy oraz badaniach nad Blocks OS.",
+        ios_title: "Zainstaluj na iPhone / iPad w 3 krokach",
+        ios_sub: "Dodaj Global Strategy bezpośrednio do ekranu początkowego jako aplikację pełnoekranową.",
+        ios_step1: "Otwórz poniższy link w <strong>Safari</strong>:",
+        ios_step2: "Kliknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę) na dolnym pasku Safari.",
+        ios_step3: "Wybierz <strong>„Dodaj do ekranu początkowego”</strong> i potwierdź przyciskiem Dodaj.",
+        ios_open_btn: "Otwórz wersję iOS",
+        ios_close_btn: "Zamknij",
+        toast_android: "Otwieranie dysku Google Drive... Pobierz plik Global Strategy.apk i zainstaluj na telefonie.",
+        toast_windows: "Otwieranie dysku Google Drive z wersją dla Windows PC (.exe)..."
+      },
+      en: {
+        nav_games: "Games & Apps",
+        nav_os: "Blocks OS & Phones",
+        nav_changelog: "Changelog",
+        hero_badge: "BLOCKS™ ECOSYSTEM HUB • 2026",
+        hero_title: "The future of technology, strategy, and proprietary devices.",
+        hero_subtitle: "The official Blocks™ ecosystem hub — download our flagship games, test development builds, and follow the creation of Blocks OS and smartphone prototypes.",
+        hero_cta_games: "🎮 Browse Games",
+        hero_cta_os: "📱 Explore Blocks OS",
+        stat_flagship_lbl: "Flagship Project",
+        stat_platforms_lbl: "Platforms",
+        stat_os_lbl: "Mobile OS",
+        stat_hw_lbl: "Hardware",
+        games_kicker: "01 // SOFTWARE & GAMES",
+        games_heading: "Official Blocks™ Games & Software",
+        games_sub: "Native builds, web editions, and the archive of earlier simulations created in our studio.",
+        gs_badge: "ACTIVELY DEVELOPED • AVAILABLE ON ALL PLATFORMS",
+        gs_desc: "The most comprehensive real-time strategy game with active pause. Covers the entire world (including all 16 voivodeships of Poland with Warsaw as capital), Auto-Pilot mode, speaking AI Advisor, dynamic weather, and Solar System conquest.",
+        gs_tag1: "16 Polish Voivodeships",
+        gs_tag2: "Speaking AI Advisor",
+        gs_tag3: "Auto-Pilot Mode",
+        gs_tag4: "Solar System",
+        gs_launch_label: "Launch or Download Build:",
+        btn_web: "Play now in browser (Web)",
+        btn_ios: "iOS (iPhone / iPad)",
+        btn_android: "Download for Android (.apk)",
+        btn_windows: "Download for Windows PC (.exe)",
+        apk_hint_title: "Android:",
+        apk_hint_desc: " Download the Global Strategy.apk file and install it on your phone.",
+        apk_inline_note: "Android: Download the Global Strategy.apk file and install it on your phone.",
+        geo_badge: "ARCHIVED VERSION • DISCONTINUED",
+        geo_notice: "ℹ️ Notice: This production has been discontinued and will no longer receive updates. All new updates, features, and technical support are now focused on our flagship project — Global Strategy!",
+        geo_desc: "An interactive simulator of space, the Milky Way Galaxy, Solar System planets, and Earth's history from the Big Bang up to 2026.",
+        geo_footer_left: "STATUS: LEGACY ARCHIVE",
+        eco_kicker: "02 // FUTURE OF THE ECOSYSTEM",
+        eco_heading: "Blocks OS & Device Prototypes",
+        eco_sub: "Building our own software layer and hardware engineered from the ground up for Liquid Glass fluidity.",
+        os_badge: "IN DESIGN PHASE",
+        os_title: "Blocks OS System Interface",
+        os_desc: "A modular, ultra-fast smartphone UI featuring built-in Blocks™ Account (Blocks ID), a suite of proprietary apps (Calculator, Clock, Control Center), and full Google Play Services compatibility.",
+        os_sync: "● Cloud Sync Active",
+        app_calc: "Calculator",
+        app_clock: "Clock",
+        app_cc: "Control Center",
+        hw_badge: "HARDWARE R&D • PROTOTYPES",
+        hw_title: "Blocks Phone Prototypes",
+        hw_desc: "Conceptual and experimental engineering for our own hardware devices. Precision CNC chassis, transparent rear glass elements, and seamless integration with Blocks OS.",
+        hw_specs_title: "Design Blueprint",
+        hw_spec1: "Transparent Glass Backplate",
+        hw_spec2: "120Hz LTPO Edge-to-Edge OLED",
+        hw_spec3: "Native Blocks OS Optimization",
+        cl_kicker: "03 // UPDATES",
+        cl_heading: "📋 Changelog",
+        cl_1_title: "Release of Android .apk and Windows .exe builds for Global Strategy",
+        cl_1_desc: "Official installation packages for Android mobile devices and Windows PCs are now live, alongside an iOS Home Screen installation guide.",
+        cl_2_title: "Added 16 Polish voivodeships and Auto-Pilot mode",
+        cl_2_desc: "Expanded the strategic map with Poland's administrative division centered on Warsaw, integrated the speaking AI Advisor, and Solar System conquest.",
+        cl_3_title: "Geo-Galaxy development concluded; team moved to Global Strategy",
+        cl_3_desc: "Geo-Earth / Geo-Galaxy has entered legacy archive status. All production resources are now focused on flagship Global Strategy and Blocks OS R&D.",
+        ios_title: "Install on iPhone / iPad in 3 steps",
+        ios_sub: "Add Global Strategy directly to your Home Screen as a full-screen web app.",
+        ios_step1: "Open the link below in <strong>Safari</strong>:",
+        ios_step2: "Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom bar of Safari.",
+        ios_step3: 'Select <strong>"Add to Home Screen"</strong> and confirm by tapping Add.',
+        ios_open_btn: "Open iOS version",
+        ios_close_btn: "Close",
+        toast_android: "Opening Google Drive... Download Global Strategy.apk and install it on your phone.",
+        toast_windows: "Opening Google Drive for the Windows PC (.exe) release..."
+      }
+    };
+
+    let currentLang = 'pl';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnPl = document.getElementById('btn-pl');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'pl') {
+        btnPl.className = 'px-2.5 py-1 rounded-lg font-semibold transition-all bg-white/15 text-white shadow-sm';
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-white';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-semibold transition-all bg-white/15 text-white shadow-sm';
+        btnPl.className = 'px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-white';
+      }
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // iOS Modal
+    const iosModal = document.getElementById('ios-modal');
+
+    function openIosModal() {
+      iosModal.classList.remove('hidden');
+      iosModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeIosModal() {
+      iosModal.classList.add('hidden');
+      iosModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    iosModal.addEventListener('click', (e) => {
+      if (e.target === iosModal) closeIosModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !iosModal.classList.contains('hidden')) {
+        closeIosModal();
+      }
+    });
+
+    // Toast hint for Drive links
+    let toastTimer;
+    function showHint(platform) {
+      const toast = document.getElementById('toast');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastText = document.getElementById('toast-text');
+
+      if (platform === 'android') {
+        toastIcon.textContent = '🤖';
+        toastText.textContent = translations[currentLang].toast_android;
+      } else {
+        toastIcon.textContent = '💻';
+        toastText.textContent = translations[currentLang].toast_windows;
+      }
+
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5500);
+    }
+  </script>
+</body>
+</html>
